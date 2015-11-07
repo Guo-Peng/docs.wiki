@@ -66,3 +66,5 @@ man command-name 获取指令的使用细节：箭头或者ws来翻页，q退出
 - control+c 用来终止指令的执行
 - history 查看历史记录
 - control+l 清屏
+
+### [Back](Home)
