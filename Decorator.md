@@ -89,5 +89,8 @@ def print_n(n):
 
 print_n(1)
 ```
+3.修饰的过程中可以引入变量到函数中，修饰结束后这个变量并不会消失这就是[闭包](Closure)
+
+
 
 ### [Back](Python_Learning)
