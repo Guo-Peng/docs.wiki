@@ -1,4 +1,4 @@
 # Python
 # Java
 # Haskell
-# terminal
+# [terminal](terminal_command)
