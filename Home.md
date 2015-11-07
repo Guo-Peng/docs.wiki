@@ -1,4 +1,4 @@
 # [Python](Python_Learning)
 # Java
 # Haskell
-# [terminal](terminal_command)
+# [Terminal](terminal_command)
