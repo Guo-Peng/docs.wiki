@@ -8,11 +8,19 @@ lock.release()
 ```  
 ### 进程安全使用from multiprocessing import Queue  
 ```
+# Lock
 from multiprocessing import Lock
 lock = Lock()  
 lock.acquire()
 do something
 lock.release()
+# Process Queue
+from multiprocessing import Manager
+manager = Manager()
+queue = manager.Queue()
+# 取出结果
+while not queue.empty():
+    print queue.get()
 ```  
 
 1.普通线程/进程的开启  
