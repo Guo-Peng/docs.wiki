@@ -1,5 +1,5 @@
 ### 线程安全使用from Queue import Queue 
-进程安全使用from multiprocessing import Queue  
+### 进程安全使用from multiprocessing import Queue  
 
 1.普通线程/进程的开启  
 
