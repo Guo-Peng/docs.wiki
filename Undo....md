@@ -6,6 +6,8 @@
 
 3.file processing(the uniform way)
 
-4.
+4.zip
+
+5.pickle
 
 ### [Back](Python_Learning)
