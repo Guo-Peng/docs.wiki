@@ -1,5 +1,19 @@
 ### 线程安全使用from Queue import Queue 
+```
+import threading  
+lock = threading.Lock()  
+lock.acquire()
+do something
+lock.release()
+```  
 ### 进程安全使用from multiprocessing import Queue  
+```
+from multiprocessing import Lock
+lock = Lock()  
+lock.acquire()
+do something
+lock.release()
+```  
 
 1.普通线程/进程的开启  
 
