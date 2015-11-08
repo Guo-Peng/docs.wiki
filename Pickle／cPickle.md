@@ -5,8 +5,6 @@
 1.dump/dumps
 - dump接收一个文件句柄以及一个对象作为参数
 ```
-import pickle
-
 d = {'a': 1, 'b': 2}
 with open('test', 'w')as f:
     pickle.dump(d, f)
