@@ -15,12 +15,14 @@ lock.acquire()
 do something
 lock.release()
 # Process Queue
+# 1.使用manager
 from multiprocessing import Manager
 manager = Manager()
 queue = manager.Queue()
 # 取出结果
 while not queue.empty():
     print queue.get()
+# 2.定义一个全局的queue
 ```  
 
 1.普通线程/进程的开启  
