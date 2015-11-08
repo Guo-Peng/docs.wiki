@@ -15,6 +15,7 @@ lock.acquire()
 do something
 lock.release()
 # Process Queue
+# 由于非parent-child进程间不能通过传递queue来进行通信
 # 1.使用manager
 from multiprocessing import Manager
 manager = Manager()
