@@ -10,7 +10,8 @@ print map(add, l1, l2)
 # 结果输出
 [3, 5, 7, 9]
 ```
-
+2.愉快的时间处理中转
+- [sandglass](https://github.com/kzczencode/sandglass)
 
 
 ### [Back](Python_Learning)
