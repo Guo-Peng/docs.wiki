@@ -13,5 +13,12 @@ print map(add, l1, l2)
 2.愉快的时间处理中转
 - [sandglass](https://github.com/kzczencode/sandglass)
 
-
+3.enumerate
+- enumerate会将数组或列表组成一个索引序列。使我们再获取索引和索引内容的时候更加方便
+```
+l = ['a', 'b', 'c']
+print [(index, word) for index, word in enumerate(l)]
+# 结果输出
+[(0, 'a'), (1, 'b'), (2, 'c')]
+```
 ### [Back](Python_Learning)
