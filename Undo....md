@@ -8,4 +8,6 @@
 
 4.global
 
+5.Manager
+
 ### [Back](Python_Learning)
