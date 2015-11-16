@@ -43,10 +43,10 @@ l[0] = list
 list = d.setdefault('a',[])
 list.append(1)
 d['a'] = list
-详情见 http://stackoverflow.com/questions/9436757/how-does-multiprocessing-manager-work-in-python
+详情见 [Manager-container](http://stackoverflow.com/questions/9436757/how-does-multiprocessing-manager-work-in-python)
 
 # 同时Manager的容器进行操作时是无需进行锁操作的
-详情见 http://stackoverflow.com/questions/8276933/python-multiprocessing-lock-issue
+详情见 [Manager-lock](http://stackoverflow.com/questions/8276933/python-multiprocessing-lock-issue)
 ```  
 
 1.普通线程/进程的开启  
