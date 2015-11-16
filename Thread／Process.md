@@ -24,6 +24,29 @@ queue = manager.Queue()
 while not queue.empty():
     print queue.get()
 # 2.定义一个全局的queue
+# 3. Manager 中collection dict list 使用
+# 直接赋值给Manager的容器时，该容器是改变的，但对容器中的可变对象进行操作时，容器是不变的
+# 要改变容器中的可变对象只能通过给容器赋值的方法
+manager = Manager()
+l = manager.list()
+d = manager.dict()
+# 进程执行函数中
+d.setdefault('a',[]) #可以
+l.append([1]) # 可以 
+
+d.setdefault('a',[]).append(1) #　无效
+l[0].append(2) # 无效
+
+list = l.pop(0) # 修改
+list.append(2)
+l[0] = list   
+list = d.setdefault('a',[])
+list.append(1)
+d['a'] = list
+详情见 http://stackoverflow.com/questions/9436757/how-does-multiprocessing-manager-work-in-python
+
+# 同时Manager的容器进行操作时是无需进行锁操作的
+详情见 http://stackoverflow.com/questions/8276933/python-multiprocessing-lock-issue
 ```  
 
 1.普通线程/进程的开启  
