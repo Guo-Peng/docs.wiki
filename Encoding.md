@@ -10,12 +10,12 @@
   - 得到内容后使用ISO-8859-1进行编码然后得到网页的正确编码，然后使用正确地格式进行解码就会得到正确的unicode内容  
 
 '''  
-res.encoding = 'utf-8'
- # 或者
-content.text.encode('ISO-8859-1').decode('utf-8')
- # 或者
- # 直接得到正确地unicode
-content.encode('raw_unicode_escape')
+res.encoding = 'utf-8'  
+ # 或者  
+content.text.encode('ISO-8859-1').decode('utf-8')  
+ # 或者  
+ # 直接得到正确地unicode  
+content.encode('raw_unicode_escape')  
 ''' 
 
 - 参考页面[链接](http://cn.v2ex.com/t/172276)
