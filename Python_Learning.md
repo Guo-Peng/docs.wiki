@@ -4,7 +4,8 @@
 #### [2.Thread/Process](Thread／Process)  
 #### [3.Decorator](Decorator)  
 #### [4.Pickle／cPickle](Pickle／cPickle)
-#### [5.Something Little](Something...)
+#### [5.Encoding](Encoding)
+#### [6.Something Little](Something...)
 </br>  
 </br>  
 </br>  
