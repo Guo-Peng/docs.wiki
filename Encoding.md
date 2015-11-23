@@ -18,5 +18,6 @@ content.text.encode('ISO-8859-1').decode('utf-8')
 content.encode('raw_unicode_escape')  
 ''' 
 
-- 参考页面[链接](http://cn.v2ex.com/t/172276)
+- 参考页面[链接](http://cn.v2ex.com/t/172276)  
+
 2.
