@@ -1,6 +1,7 @@
 ### Python 源码
 
 
+#### [awesome-python](https://github.com/vinta/awesome-python)
 #### [requests](https://github.com/kennethreitz/requests)  
 #### [flask](https://github.com/mitsuhiko/flask)  
 #### [django](https://github.com/django/django)  
