@@ -5,7 +5,8 @@
 #### [3.Decorator](Decorator)  
 #### [4.Pickle／cPickle](Pickle／cPickle)
 #### [5.Encoding](Encoding)
-#### [6.Something Little](Something...)
+#### [6.code list](code list)
+#### [7.Something Little](Something...)
 </br>  
 </br>  
 </br>  
