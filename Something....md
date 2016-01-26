@@ -21,4 +21,11 @@ print [(index, word) for index, word in enumerate(l)]
 # 结果输出
 [(0, 'a'), (1, 'b'), (2, 'c')]
 ```
+
+3.numpy
+- ravel 将数组展开为一维
+- vstack/r_ 将两个数组水平堆叠为一个数组
+- hstack/c_ 将两个数组竖直堆叠为一个数组
+
+
 ### [Back](Python_Learning)
