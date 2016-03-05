@@ -42,6 +42,43 @@ three  2002    Ohio  3.6   NaN
 four   2001  Nevada  2.4  -1.5
 five   2002  Nevada  2.9  -1.7
 ```
+- 数组索引
+```
+frame2[[1,2]]         # 或者 frame2[['state', 'pop']]
+        state  pop
+one      Ohio  1.5
+two      Ohio  1.7
+three    Ohio  3.6
+four   Nevada  2.4
+five   Nevada  2.9
+```
+- 切片索引(数字切片 或者bool数组，选取的为行)
+```
+frame2[:2]   
+     year state  pop debt
+one  2000  Ohio  1.5  NaN
+two  2001  Ohio  1.7  NaN
+
+frame2[frame2['pop']>2]
+       year   state  pop debt
+three  2002    Ohio  3.6  NaN
+four   2001  Nevada  2.4  NaN
+five   2002  Nevada  2.9  NaN
+```
+- bool型DataFrame索引
+```
+data = pd.DataFrame(np.arange(16).reshape((4, 4)),
+                    index=['Ohio', 'Colorado', 'Utah', 'New York'],
+                    columns=['one', 'two', 'three', 'four'])
+data[data > 5] = 0
+
+          one  two  three  four
+Ohio        0    1      2     3
+Colorado    4    5      0     0
+Utah        0    0      0     0
+New York    0    0      0     0
+```
+- 索引字段ix
 - 使用del来输出指定的列
   - del frame2['state'] 
 
