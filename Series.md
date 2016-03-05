@@ -1,9 +1,11 @@
-### Series为由一组数据和对应的索引所构成的数据
+### Series为由一组数据和对应的索引所构成的数据  
+
 - 生成
   - obj = Series([4,7,-5,3])  索引默认为0，n-1
   - obj2 = Series([4, 7, -5, 3], index=['d', 'b', 'a', 'c']) 
   - 直接通过字典来创建  sdata = {'Ohio': 35000, 'Texas': 71000, 'Oregon': 16000, 'Utah': 5000}   obj3 = Series(sdata)
-     - 字典的键即为索引  有序排列
+     - 字典的键即为索引  有序排列  
+
 - 索引(可以通过索引来选取一个或多个数据)
   - obj2['a']    5
   - obj2[['c', 'a', 'd']]    c 3 /a -5 /d 6
@@ -11,10 +13,12 @@
   - 运算  obj2 * 2     np.exp(obj2)
   - 可以看成一个定长有序字典
     - 'b' in obj2   True
-  - index可以就地修改  obj.index = ['Bob', 'Steve', 'Jeff', 'Ryan']
+  - index可以就地修改  obj.index = ['Bob', 'Steve', 'Jeff', 'Ryan']  
+
 - null 判断
   - np.isnull(obj)  返回各个值是否为na的一个Series
-  - 或者obj.isnull()
+  - 或者obj.isnull()  
+
 - 算术运算时，自动对齐索引，有一个只存在一个Series中的数据或者为NA时结果对应的为NA  
 
 
