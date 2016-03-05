@@ -26,7 +26,11 @@ data = array([
 [ 0.1913, 0.4544, 0.4519, 0.5535],  
 [ 0.5994, 0.8174, -0.9297, -1.2564]  
 ])  
-data[[ True, False, False, True, False, False, False]]得到
+data[[ True, False, False, True, False, False, False],2:]
 array([[-0.2349, 1.2792],[-0.0523, 0.0672]])
 ```
-
+不同的bool数组可进行逻辑运算，可以使用!= == - 用于生成bool数组
+```
+(names == 'bob')|(names!='will')
+逻辑运算可以使用& | !
+```
