@@ -170,3 +170,27 @@ arr.cumprod(0)
  [ 0  4 10]
  [ 0 28 80]]
 ```
+- std,var 方差与标准值  
+- min,max 最大最小值  
+- argmin,argmax 最大 最小值的索引  
+  - 整个数组维度时返回一个整数  
+  - 轴向是 0 返回纵向的最大值得索引，为一个一维数组  
+
+### bool数组
+- (arr>0).sum() 计算正值的数目  
+- bool.any() 是否存在true  
+- bool.all() 是否都为true  
+
+### 排序  
+- 同普通数组的操作相似  
+  - np.sort(arr) 返回数组排序后的副本  
+  - arr.sort() 则为就地排序，直接改变数组  
+- 支持轴向操作  
+
+### 唯一化等其他集合逻辑  
+- np.unique(arr) 对数组进行去重并进行排序后返回
+- np.in1d(arr1,arr2) 测试arr1中的值是否在arr2中，返回一个跟arr1相同形状的bool数组
+- np.intersect1d(x,y) 计算x,y的交集并返回有序结果
+- np.union1d(x,y) 计算x,y的并集并返回有序结果
+- np.setdiff1d(x,y) 计算x-y即在x中且不在y中的值并返回有序结果
+- np.setxor1d(x,y) 计算x+y-xy即只存在于一个数组中的值并返回有序结果
