@@ -52,7 +52,7 @@ three    Ohio  3.6
 four   Nevada  2.4
 five   Nevada  2.9
 ```
-- 切片索引(数字切片 或者bool数组，选取的为行)
+- __切片索引__(数字切片 或者bool数组，选取的为行)
 ```
 frame2[:2]   
      year state  pop debt
@@ -78,7 +78,24 @@ Colorado    4    5      0     0
 Utah        0    0      0     0
 New York    0    0      0     0
 ```
-- 索引字段ix
+- __索引字段ix__
+```
+data.ix[['Colorado', 'Utah'], [3, 0, 1]]
+          four  one  two
+Colorado     7    4    5
+Utah        11    8    9
+中括号内分别选取，行和列的标签，只有一个数字时选取行
+对应的位置可以使用数组，bool数组，数字切片，标签切片(包含末尾)进行索引
+```
+- __索引总结__
+```
+obj[val]    选取单个或一组列，使用bool数组或者切片来得到行，或者使用bool型DataFrame来设置值
+obj.ix[val]    选取单个或者一组行
+obj.ix[val2,val2]    同时选取行和列   #使用obj[:,val]可以选取列，但过于麻烦，不适用ix进行选取更加高效
+obj.xs(val,axis=0)  选取单行或单列，默认axis=0为选取列，选取行时需要指定axis=1
+obj.iloc[val1,val2]  使用同ix
+obj.get_value(tag1,tag2) 通过行标签和列表签来选取单个值
+```
 - 使用del来输出指定的列
   - del frame2['state'] 
 
