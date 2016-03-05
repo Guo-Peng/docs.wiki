@@ -13,7 +13,8 @@
   - 运算  obj2 * 2     np.exp(obj2)
   - 可以看成一个定长有序字典
     - 'b' in obj2   True
-  - index可以就地修改  obj.index = ['Bob', 'Steve', 'Jeff', 'Ryan']  
+  - index可以就地修改  obj.index = ['Bob', 'Steve', 'Jeff', 'Ryan']
+    - 但index不可以改变 如    obj.index[1]= 'a'会返回异常
 
 - null 判断
   - np.isnull(obj)  返回各个值是否为na的一个Series
