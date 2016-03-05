@@ -42,7 +42,7 @@ three  2002    Ohio  3.6   NaN
 four   2001  Nevada  2.4  -1.5
 five   2002  Nevada  2.9  -1.7
 ```
-- 数组索引
+- __数组索引__
 ```
 frame2[[1,2]]         # 或者 frame2[['state', 'pop']]
         state  pop
