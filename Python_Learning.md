@@ -5,7 +5,7 @@
 #### [3.Decorator](Decorator)  
 #### [4.Pickle／cPickle](Pickle／cPickle)
 #### [5.Encoding](Encoding)  
-#### [6.利用Python进行数据分析]（利用python进行数据分析）
+#### [6.利用Python进行数据分析](利用python进行数据分析)  
 #### [7.code list](code list)  
 #### [8.Something Little](Something...)  
 </br>  
