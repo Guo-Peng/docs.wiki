@@ -314,9 +314,112 @@ dtype: bool
   - limit 指定对于ffill bfill可以连续填充的最大数量
 
 ### 层次化索引
+- 能够在一个轴上有用多个索引级别，以低维度形式处理高维度数据
+```
+data = Series(np.arange(10),
+              index=[['a', 'a', 'a', 'b', 'b', 'b', 'c', 'c', 'd', 'd'],
+                     [1, 2, 3, 1, 2, 3, 1, 2, 2, 3]])
+a  1    0
+   2    1
+   3    2
+b  1    3
+   2    4
+   3    5
+c  1    6
+   2    7
+d  2    8
+   3    9
+```
+- 仅使用外层标签进行索引
+```
+data[['b','c']]  或者data.ix[['b','c']]
+b  1    3
+   2    4
+   3    5
+c  1    6
+   2    7
+```
+- 或直接选择内层索引
+```
+data[:, 2]
+a    1
+b    4
+c    7
+d    8
+内层的索引为2的数据
+```
+- 使用unstack数据重塑
+```
+data.unstack()
+    1  2   3
+a   0  1   2
+b   3  4   5
+c   6  7 NaN
+d NaN  8   9
+其逆操作为stack
+```
+- DataFrame的各个轴都可以使用多层的索引
+```
+frame = DataFrame(np.arange(12).reshape((4, 3)),
+                  index=[['a', 'a', 'b', 'b'], [1, 2, 1, 2]],
+                  columns=[['Ohio', 'Ohio', 'Colorado'],
+                           ['Green', 'Red', 'Green']])
+     Ohio     Colorado
+    Green Red    Green
+a 1     0   1        2
+  2     3   4        5
+b 1     6   7        8
+  2     9  10       11
+```
+- 重新分级排序用于调整某轴向的级别的顺序
+```
+frame.swaplevel(0,1)
+     Ohio     Colorado
+    Green Red    Green
+1 a     0   1        2
+2 a     3   4        5
+1 b     6   7        8
+2 b     9  10       11
+也可以对级别进行排序
+frame.sortlevel(1)
+     Ohio     Colorado
+    Green Red    Green
+a 1     0   1        2
+b 1     6   7        8
+a 2     3   4        5
+b 2     9  10       11
+```
 
-
-
+### 使用DataFrame的列
+- set_index将一个或多个列转换为行索引并返回新对象
+```
+frame = DataFrame({'a': range(7), 'b': range(7, 0, -1),
+                   'c': ['one', 'one', 'one', 'two', 'two', 'two', 'two'],
+                   'd': [0, 1, 2, 0, 1, 2, 3]})
+frame.set_index(['c', 'd'])
+       a  b
+c   d      
+one 0  0  7
+    1  1  6
+    2  2  5
+two 0  3  4
+    1  4  3
+    2  5  2
+    3  6  1
+默认将转化的列进行删除，可以使用drop=False进行保留
+```
+- reset_index 与 set_index 相反可以将层次化的索引转移到列中
+```
+frame.set_index(['c', 'd']).reset_index()
+     c  d  a  b
+0  one  0  0  7
+1  one  1  1  6
+2  one  2  2  5
+3  two  0  3  4
+4  two  1  4  3
+5  two  2  5  2
+6  two  3  6  1
+```
 
 
 
