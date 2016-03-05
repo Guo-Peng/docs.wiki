@@ -144,4 +144,29 @@ cond,x,y为维度相同的数组，其中cond为bool型，如果cond的某一元
 np.where(cond1 & cond2, 0, 
                           np.where(cond1, 1,
                                             np.where(cond2, 2, 3)))
+cond1 cond2 同时成立则为0 cond1自己成立则为1 cond2自己成立则为2 都不成立则为3
+```
+### 数学与统计
+- 整个数组
+  - np.sum() 或者arr.sum() 
+  - np.mean() 或者 arr.mean()
+- 轴向
+  - np.sum(0) arr.sum(0)  0 则为纵向运算，1为横向进行加和
+```
+arr = np.array([[0, 1, 2], [3, 4, 5], [6, 7, 8]])
+arr.sum(0) = [ 9 12 15]
+arr.sum(1) = [ 3 12 21]
+```
+  - mean同上
+- cumsum,sumprod 所有元素的累计和与积 0 纵 1横
+```
+arr.cumsum(0)
+[[ 0  1  2]
+ [ 3  5  7]
+ [ 9 12 15]]
+
+arr.cumprod(0)
+[[ 0  1  2]
+ [ 0  4 10]
+ [ 0 28 80]]
 ```
