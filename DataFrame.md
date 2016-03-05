@@ -131,7 +131,104 @@ data = pd.DataFrame(np.arange(16).reshape((4, 4)),
 data.drop(['Colorado', 'Ohio'])
 data.drop(['two', 'four'], axis=1)
 ```
-### 
+### 算数运算及数据对齐
+- 不完全重叠的DataFrame和Series进行算术运算，或者进行重新索引时会引入NA并不断传播
+- 使用add方法并指定填充值
+```
+df1 = pd.DataFrame(np.arange(12).reshape((3, 4)), columns=list('abcd'))
+df2 = pd.DataFrame(np.arange(20).reshape((4, 5)), columns=list('abcde'))
+df1.add(df2, fill_value=0)
+    a   b   c   d   e
+0   0   2   4   6   4
+1   9  11  13  15   9
+2  18  20  22  24  14
+3  15  16  17  18  19
+```
+- 可以使用fill_value参数的函数
+  - add sub div mul reindex
+
+- DataFrame与Series的运算
+  - 将Series的索引匹配到DataFrame的列并沿着行一直传播下去
+```
+arr = np.arange(12.).reshape((3, 4))
+arr-arr[0]
+[[ 0.  0.  0.  0.]
+ [ 4.  4.  4.  4.]
+ [ 8.  8.  8.  8.]]
+```
+  - 有些列未能匹配则重新索引得到列并集后再进行运算
+  - 匹配行索引并进行广播可加入参数axis=0
+```
+frame = pd.DataFrame(np.arange(12.).reshape((4, 3)), columns=list('bde'),
+                     index=['Utah', 'Ohio', 'Texas', 'Oregon'])
+frame.sub(frame['d'], axis=0)
+        b  d  e
+Utah   -1  0  1
+Ohio   -1  0  1
+Texas  -1  0  1
+Oregon -1  0  1
+```
+
+### 函数应用及映射 
+- numpy的元素级函数也能操作于DataFrame之上
+- 使用apply方法来进行行列操作,默认axis=0即按列进行映射，axis=1为按行映射
+```
+frame = pd.DataFrame(np.random.randn(4, 3), columns=list('bde'),
+                     index=['Utah', 'Ohio', 'Texas', 'Oregon'])
+f = lambda x: x.max() - x.min()
+frame.apply(f)
+b    0.591371
+d    1.508605
+e    2.470022
+dtype: float64
+```
+- 也可以使用applymap函数来进行元素级操作
+```
+f = lambda x: '%.2f' % x
+frame.applymap(f)
+            b      d      e
+Utah    -0.34   1.06   1.26
+Ohio    -0.52  -1.23   0.81
+Texas    0.23   0.66  -0.83
+Oregon  -2.23  -0.19  -0.01
+```
+
+### 排序及排名
+- 使用sort_index()来对Series或者DataFrame的索引进行排序
+```
+frame = pd.DataFrame(np.arange(8).reshape((2, 4)), index=['three', 'one'],
+                     columns=['d', 'a', 'b', 'c'])
+frame.sort_index()
+       d  a  b  c
+one    4  5  6  7
+three  0  1  2  3
+```
+  - 默认按列对行索引进行排序,axis=1则为对列索引进行排序
+  - ascending=False则为降序排序
+  - Series可以调用order方法对值进行排序，默认na值放到最后
+  - 根据一个或多个列的值进行排序可以使用by参数 by=val 列的列表
+- 使用rank对Series或者DataFrame的值进行排名，返回值为排名的对应的数据结构
+```
+frame = pd.DataFrame({'b': [4.3, 7, -3, 2], 'a': [0, 1, 0, 1],
+                     'c': [-2, 5, 8, -2.5]})
+frame.rank(axis=1)
+   a    b    c
+0  0  4.3 -2.0
+1  1  7.0  5.0
+2  0 -3.0  8.0
+3  1  2.0 -2.5
+   a  b  c
+0  2  3  1
+1  1  3  2
+2  2  1  3
+3  2  3  1
+```
+  - 使用ascending=False则来降序排名
+  - 使用method方法来破坏数值相同的平级关系
+    - 'average' 默认，为各个值分配平均排名
+    - 'min' 使用整个分组的最小排名
+    - 'max' 使用整个分组的最大排名
+    - 'frist' 按照值出现的顺序进行排名
 
 
 
