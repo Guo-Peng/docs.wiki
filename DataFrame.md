@@ -45,6 +45,30 @@ five   2002  Nevada  2.9  -1.7
 - 使用del来输出指定的列
   - del frame2['state'] 
 
+### 重新索引  
+- reindex可以修改行、列的索引或都修改，值传入一个数组则修改行
+```
+frame = pd.DataFrame(np.arange(9).reshape((3, 3)), index=['a', 'c', 'd'], columns=['Ohio', 'Texas', 'California'])
+states = ['Texas', 'Utah', 'California']
+frame = frame.reindex(index=['a', 'b', 'c', 'd'], method='ffill', columns=states)
+
+   Texas  Utah  California
+a      1   NaN           2
+b      1   NaN           2
+c      4   NaN           5
+d      7   NaN           8
+```
+- 或者使用ix标签
+```
+frame = frame.ix[['a', 'b', 'c', 'd'], states]
+
+   Texas  Utah  California
+a      1   NaN           2
+b    NaN   NaN         NaN
+c      4   NaN           5
+d      7   NaN           8
+```
+
 
 
 
