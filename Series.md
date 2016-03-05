@@ -14,7 +14,13 @@
   - 可以看成一个定长有序字典
     - 'b' in obj2   True
   - index可以就地修改  obj.index = ['Bob', 'Steve', 'Jeff', 'Ryan']
-    - 但index不可以改变 如    obj.index[1]= 'a'会返回异常
+    - 但index不可以改变 如    obj.index[1]= 'a'会返回异常  
+
+- 重新索引
+  - obj.reindex(arr) 会根据index对数据进行重排，某个索引不存在时引入NA
+     - 使用method进行前向填充
+        - obj3.reindex(range(6), method='ffill')
+     - bfill/backfill  后向填充
 
 - null 判断
   - np.isnull(obj)  返回各个值是否为na的一个Series
