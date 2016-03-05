@@ -68,7 +68,16 @@ b    NaN   NaN         NaN
 c      4   NaN           5
 d      7   NaN           8
 ```
-
+### 丢弃指定轴上的值
+- 默认为行索引，丢弃列时需要指定axis=1
+```
+data = pd.DataFrame(np.arange(16).reshape((4, 4)),
+                 index=['Ohio', 'Colorado', 'Utah', 'New York'],
+                 columns=['one', 'two', 'three', 'four'])
+data.drop(['Colorado', 'Ohio'])
+data.drop(['two', 'four'], axis=1)
+```
+### 
 
 
 
