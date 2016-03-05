@@ -224,3 +224,6 @@ arr.cumprod(0)
 - randint 从给定的上下限内随机选择整数
 - randn 产生标准正态分布的样本值   
 - binomial 二项分布  normal 正态 beta Beta分布 chisquare 卡方分布 gamma Gamma分布  uniform [0,1)均匀分布  
+
+
+### [返回](利用python进行数据分析)
