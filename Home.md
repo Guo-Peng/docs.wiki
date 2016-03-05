@@ -1,5 +1,3 @@
 # [Python](Python_Learning)
-# Java
-# SQL
-# Haskell
+# Scala
 # [Terminal](terminal_command)
