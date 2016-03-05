@@ -193,4 +193,34 @@ arr.cumprod(0)
 - np.intersect1d(x,y) 计算x,y的交集并返回有序结果
 - np.union1d(x,y) 计算x,y的并集并返回有序结果
 - np.setdiff1d(x,y) 计算x-y即在x中且不在y中的值并返回有序结果
-- np.setxor1d(x,y) 计算x+y-xy即只存在于一个数组中的值并返回有序结果
+- np.setxor1d(x,y) 计算x+y-xy即只存在于一个数组中的值并返回有序结果  
+
+### 数组存取  
+- np.save(path,arr) 未压缩方式进行存储,文件末尾自动添加后缀.npy 读取时必须写完整路径
+- np.load(path) 读取数组
+- np.savez(path+'.npz',a=arr1,b=arr2) 将多个数组以压缩的形式进行存储，加载时arr1 = np.load(path)['a']  
+- np.loadtxt(path,delimiter=',') 根据指定分隔符将数据加载到数组中
+- np.savetxt(path,delimiter= ',') 将数组写入文件  
+
+### 线性代数  
+- np
+  - np.dot 矩阵乘法
+  - np.diag 返回对角线元素
+  - np.trace 计算对角线元素和
+- np.linalg
+  - det 行列式
+  - eig 特征值 特征向量
+  - inv 计算方阵的逆  pinv为矩阵的伪逆
+  - qr 计算QR分解  svd 奇异值分解
+  - solve 计算Ax=b，A为一个方阵
+  - lstsq 计算Ax=b的最小二乘解  
+
+### 随机数np.random
+- seed 确定生成器的种子
+- permutation 返回一个序列的随机排列
+- shuffle 就地将序列随机排列 改变序列  
+以下函数可以给出size=() 来直接生成一个数组的随机数  
+- rand 产生均匀分布的样本值
+- randint 从给定的上下限内随机选择整数
+- randn 产生标准正态分布的样本值   
+- binomial 二项分布  normal 正态 beta Beta分布 chisquare 卡方分布 gamma Gamma分布  uniform [0,1)均匀分布  
