@@ -230,6 +230,92 @@ frame.rank(axis=1)
     - 'max' 使用整个分组的最大排名
     - 'frist' 按照值出现的顺序进行排名
 
+### 轴索引含有重复值时
+- 对于Series来说如果索引含有重复值，则在根据轴标签选取值时，没有重复则返回标量值，有重复则返回一个Series
+- 对于DataFrame来说情况类似，有重复则返回一个DataFrame  
+
+### 汇总及计算
+- DataFrame的sum方法默认返回列求和后的Series，axis=1则为行求和
+- mean的方法同sum
+  - axis 选择轴向
+  - skipna 跳过na值，默认为True
+- idxmax/idxmin 返回达到最大或者最小值得索引
+- cunmsum为累计型求和
+- describe 产生关于DataFrame的统计描述
+- 汇总函数总结
+  - count 非NA值的数目
+  - describe 针对Series和DataFrame的列进行汇总统计
+  - min max计算最大 最小值
+  - argmax argmin 达到最大最小值的索引位置（整数）
+  - idxmax idxmin 达到最大 最小值得索引
+  - quantile 计算样本的分位数
+  - sum 求和
+  - mean 均值
+  - median 算数中位数
+  - mad 根据平均值计算平均绝对离差
+  - var 方差
+  - std 标准差
+  - skew 偏度(三阶矩)
+  - kurt 峰度(四阶距)
+  - cumsum 累积和
+  - cummin cummax 累计最大 最小值
+  - cumprod 累计积
+  - diff 计算一阶差分
+  - pct_change 计算百分数变化
+
+### 相关系数及协方差
+- Series的corr 计算两个Series中重叠的非NA得按索引对齐的值得相关系数
+  - cov计算相应的协方差
+- DataFrame 的corr cov计算完整的相关系数及协方差矩阵
+- DataFrame 的corrwith计算其列或行跟另一个Series或DataFrame的相关系数  
+  - axis为按行计算
+
+### 唯一值、值计数以及成员资格
+- Series的uniques得到Series中的唯一值的数组即去重（未排序）uniques.sort()
+- value_counts 计算值在Series中出现的次数，默认排序，其也可以使用pd.value_counts()进行调用
+- __isin用于选取Series中或DataFrame列中数据的子集__
+```
+obj = Series(['c', 'a', 'd', 'a', 'a', 'b', 'b', 'c', 'c'])
+obj.isin(['b', 'c'])
+0     True
+1    False
+2    False
+3    False
+4    False
+5     True
+6     True
+7     True
+8     True
+dtype: bool
+```
+
+### 处理缺失数据
+- dropna 根据值对轴标签进行过滤
+- fillna 指定值或者插值方法(ffill,bfill)
+- isnull 返回bool对象指明哪些值为NA
+- notnull 与isnull相反
+
+### 滤除缺失值
+- 使用dropna 或者使用notnull得到的bool数据进行过滤
+  - 对于DataFrame来说dropna默认丢弃含有NA的行，传入how='all'表示只丢弃全部为na的行
+  - 传入axis=1来丢弃列
+  - thresh =3 表示至少有三个非NA值时保留该行
+
+### 填充缺失数据
+- fillna 填充NA值
+  - fillna(num) 则将na统一替换为一个值
+  - fillna(dict) 则根据映射来对不同的列填入不同的值
+  - 默认返回新的对象，inplace=True表示对原始数据进行修改
+- 参数总结
+  - value 用于填充标量值或者对象
+  - method 插值方法
+  - axis 待填充的轴
+  - inplace 是否产生副本
+  - limit 指定对于ffill bfill可以连续填充的最大数量
+
+### 层次化索引
+
+
 
 
 
