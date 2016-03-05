@@ -15,6 +15,7 @@ arr[:,:,:]
 arr.shape = (n1,n2,n3) 第一个对行n1进行切片，第二个对n2进行切片 维度依次加深  
 - bool型索引  
 bool型的数组可以像切片一样用于对某一轴进行索引，只选择为true的数据  
+```
 data = randn(7, 4)  
 data = array([  
 [-0.048 , 0.5433, -0.2349, 1.2792],
@@ -27,4 +28,5 @@ data = array([
 ])  
 data[[ True, False, False, True, False, False, False]]得到
 array([[-0.2349, 1.2792],[-0.0523, 0.0672]])
+```
 
