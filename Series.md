@@ -28,5 +28,11 @@
 
 - 算术运算时，自动对齐索引，有一个只存在一个Series中的数据或者为NA时结果对应的为NA  
 
+- 丢弃指定轴上的值
+```
+obj = Series(np.arange(5.), index=['a', 'b', 'c', 'd', 'e'])
+obj.drop(['d', 'c'])
+obj.drop('c')
+```
 
 ### [返回](pandas)
