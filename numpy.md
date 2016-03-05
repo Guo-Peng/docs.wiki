@@ -138,8 +138,8 @@ ys为将y作为一列然后重复size(x列)
 - np.where(cond,x,y)
 作用类似于 x if condition else y 的矢量化版本  
 cond,x,y为维度相同的数组，其中cond为bool型，如果cond的某一元素为true则返回数组的对应位置的值为x的值，否则为y的值  
-np.where(arr>0,2,arr) 将数组答应的部分替换为2其余元素保持不变  
-或者将逻辑进行嵌套  
+  - np.where(arr>0,2,arr) 将数组答应的部分替换为2其余元素保持不变  
+  - 将逻辑进行嵌套  
 ```
 np.where(cond1 & cond2, 0, 
                           np.where(cond1, 1,
