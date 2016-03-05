@@ -7,13 +7,13 @@
      - 字典的键即为索引  有序排列  
 
 - 索引(可以通过索引来选取一个或多个数据)
-  - obj2['a']    5
-  - obj2[['c', 'a', 'd']]    c 3 /a -5 /d 6
-  - 支持bool数据进行过滤 obj2[obj2 > 0]
+  - obj2\['a'\]    5
+  - obj2\[\['c', 'a', 'd'\]\]    c 3 /a -5 /d 6
+  - 支持bool数据进行过滤 obj2\[obj2 > 0\]
   - 运算  obj2 * 2     np.exp(obj2)
   - 可以看成一个定长有序字典
     - 'b' in obj2   True
-  - index可以就地修改  obj.index = ['Bob', 'Steve', 'Jeff', 'Ryan']
+  - index可以就地修改  obj.index = \['Bob', 'Steve', 'Jeff', 'Ryan'\]
     - 但index不可以改变 如    obj.index[1]= 'a'会返回异常  
 
 - 重新索引
