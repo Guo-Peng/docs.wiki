@@ -42,6 +42,10 @@ three  2002    Ohio  3.6   NaN
 four   2001  Nevada  2.4  -1.5
 five   2002  Nevada  2.9  -1.7
 ```
+- 使用del来输出指定的列
+  - del frame2['state'] 
+
+
 
 
 
