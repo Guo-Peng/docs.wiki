@@ -225,5 +225,10 @@ arr.cumprod(0)
 - randn 产生标准正态分布的样本值   
 - binomial 二项分布  normal 正态 beta Beta分布 chisquare 卡方分布 gamma Gamma分布  uniform [0,1)均匀分布  
 
+### 数组合并操作  
+- ravel 将数组展开为一维
+- vstack/r_ 将两个数组水平堆叠为一个数组
+- hstack/c_ 将两个数组竖直堆叠为一个数组
+
 
 ### [返回](利用python进行数据分析)
