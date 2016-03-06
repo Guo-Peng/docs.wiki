@@ -130,6 +130,9 @@ data = pd.DataFrame(np.arange(16).reshape((4, 4)),
                  columns=['one', 'two', 'three', 'four'])
 data.drop(['Colorado', 'Ohio'])
 data.drop(['two', 'four'], axis=1)
+
+根据某一列的值来丢弃制定行
+data.drop(data['word'].isin(w))
 ```
 ### 算数运算及数据对齐
 - 不完全重叠的DataFrame和Series进行算术运算，或者进行重新索引时会引入NA并不断传播
