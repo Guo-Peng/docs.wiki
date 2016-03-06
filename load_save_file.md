@@ -27,6 +27,13 @@
   - squeeze 数据解析后只有一列则返回Series
   - thousands 千分位分隔符 ','或'.'
 
+### 数据写出
+- to_csv 将数据写出至文本
+   - sep 指定分隔符
+   - index 是否输出index
+   - header 是否输出列标签即header
+   - cols 根据给出的列顺序输出数据列
+
 
 
 
